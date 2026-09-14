@@ -5,7 +5,7 @@ import ProductDetailListComponent from '@/components/products/ProductDetailListC
 import type { Metadata, ResolvingMetadata } from 'next'
  
 type Props = {
-  params: Promise<{ id: number }>
+  params: Promise<{ id: string }>
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }
  
@@ -34,7 +34,7 @@ export async function generateMetadata(
   }
 }
 
-export default async function DetailProductPage({params} : {params: Promise<{id: number}>}) {
+export default async function DetailProductPage({params} : {params: Promise<{id: string}>}) {
     const {id} = await params;
   return (
     <ProductDetailListComponent id={Number(id)}/>
