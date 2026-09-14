@@ -37,6 +37,6 @@ export async function generateMetadata(
 export default async function DetailProductPage({params} : {params: Promise<{id: number}>}) {
     const {id} = await params;
   return (
-    <ProductDetailListComponent id={id}/>
+    <ProductDetailListComponent id={Number(id)}/>
   )
 }
