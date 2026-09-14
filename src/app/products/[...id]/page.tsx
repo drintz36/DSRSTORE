@@ -17,7 +17,7 @@ export async function generateMetadata(
   const { id } = await params
  
   // fetch data
-  const product = await fetch(`https://fakestoreapi.com/products/${id}`)
+  const product = await fetch(`${process.env.FAKE_STORE_API_URL}/products/${id}`)
   .then((res) => res.json())
  
   // optionally access and extend (rather than replace) parent metadata
