@@ -16,9 +16,16 @@ export async function generateMetadata(
   const { id } = await params
  
   // fetch data
-  const product = await fetch(`${process.env.FAKE_STORE_API_URL}/products/${id}`)
-  .then((res) => res.json())
+  const response = await fetch(`${process.env.FAKE_STORE_API_URL}/products/${id}`)
  
+  if(!response.ok){
+    return {
+      title: 'Product Not Found',
+    };
+  }
+
+  const product = await response.json();
+  
   // optionally access and extend (rather than replace) parent metadata
   const previousImages = (await parent).openGraph?.images || []
  
