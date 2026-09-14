@@ -12,20 +12,15 @@ export async function generateMetadata(
   { params }: Props,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
+
   // read route params
-  const { id } = await params
+  const { id } = await params;
  
   // fetch data
   const response = await fetch(`${process.env.FAKE_STORE_API_URL}/products/${id}`)
  
-  if(!response.ok){
-    return {
-      title: 'Product Not Found',
-    };
-  }
-
   const product = await response.json();
-  
+
   // optionally access and extend (rather than replace) parent metadata
   const previousImages = (await parent).openGraph?.images || []
  
